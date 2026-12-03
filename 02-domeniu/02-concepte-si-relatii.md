@@ -17,6 +17,7 @@ flowchart LR
     D -->|"pornește din cel mult o"| IMG["Imagine-sursă"]
     D -->|"are una sau mai multe"| L["Linie"]
     L -->|"are exact o"| CAT["Categorie"]
+    U -->|"are categorii proprii"| CAT
     D -->|"are valori"| V["Valoare<br/>(citită, siguranță, curentă, marcaj)"]
     L -->|"are valori"| V
     E["Export"] -->|"cuprinde documente confirmate"| D
@@ -35,6 +36,7 @@ Două apariții cu aceeași identitate sunt același lucru, chiar dacă restul s
 | Imagine-sursă | Documentul din care face parte | Nimic. Nu se schimbă | Propunere AI (D-03) |
 | Linie | Documentul și poziția ei în document | Denumirea, suma, categoria | Propunere AI (D-05) |
 | Export | Contul de firmă, luna și momentul generării | Nimic. Conținutul rămâne cel de la generare | Propunere AI (D-09) |
+| Categorie | Un identificator dat de sistem. O categorie de bază are un cod fix, una proprie primește identificatorul la creare | Ordinea în listă, dacă e ascunsă sau nu. Numele nu se schimbă (nu se poate redenumi) | Propunere AI (D-12)|
 
 ## Concepte fără identitate (valori)
 
@@ -42,7 +44,6 @@ Două valori egale sunt interschimbabile. Nu au istoric propriu.
 
 | Concept | Valori posibile | De ce e valoare | Etichetă |
 |---------|-----------------|-----------------|----------|
-| Categorie | Una din 9, fixe | Lista nu se schimbă, iar utilizatorul nu creează categorii | Stabilit (R-04) |
 | Tipul documentului | Bon, factură, chitanță, cheltuială adăugată manual | E doar o etichetă folosită la filtrare | Stabilit (CF-14) |
 | Plata | Numerar, card, transfer | Listă fixă | Stabilit (CF-13) |
 | Magazin | Un text | Nicio cerință nu grupează documentele după magazin | Propunere AI (D-06) |
@@ -63,6 +64,7 @@ Două valori egale sunt interschimbabile. Nu au istoric propriu.
 | REL-06 | Linia are o categorie | Exact una, implicit Altele | Stabilit (R-04, CF-07) |
 | REL-07 | Exportul cuprinde documente | Documentele confirmate ale firmei cu data în luna cerută, așa cum erau la generare | Ipoteză (I-02), D-09 |
 | REL-08 | Documentul ține minte cine l-a încărcat | Un utilizator. E o informație, nu un drept de proprietate | Propunere AI |
+| REL-09 | Utilizatorul are categorii proprii | Zero sau mai multe, cu nume diferite. Aceleași în contul personal și în contul firmei | Stabilit (QD-01) |
 
 REL-08 nu e cerută în Faza 1. O propunem pentru că I-04 lasă orice membru să corecteze sau să
 șteargă documentele firmei, iar firma ar putea vrea să știe cine a adus un document.
@@ -80,7 +82,7 @@ REL-08 nu e cerută în Faza 1. O propunem pentru că I-04 lasă orice membru s�
 | Nota | Opțională | Opțională | Nu |
 | Denumirea liniei | Citită | „Pentru ce a plătit” | Da, la cel scanat |
 | Suma liniei | Citită | Scrisă de utilizator | Da, la cel scanat |
-| Categoria liniei | Propusă de motorul OCR | Aleasă de utilizator | Nu (ipoteză, QD-07) |
+| Categoria liniei | Propusă de motorul OCR | Aleasă de utilizator | Da, la cel scanat |
 
 Că un document scanat poate avea o notă e o ipoteză a noastră: CF-08 pomenește nota la corectare,
 fără să spună pentru ce tip de document.
