@@ -10,12 +10,13 @@ așteaptă o decizie, iar propunerile AI n-au fost încă discutate în echipă.
 | R-01 | Un document personal e al unui singur utilizator. Nimeni altcineva nu-l poate vedea, modifica sau șterge. | CN-01 |
 | R-02 | O valoare citită cu siguranță sub 0,8 trebuie verificată de utilizator. | CF-04 |
 | R-03 | Un document nu se poate confirma cât timp are valori de verificat sau produsele adunate nu dau totalul. | CF-05, CF-06 |
-| R-04 | Sunt exact 9 categorii, iar fiecare produs are una singură. | CF-07 |
+| R-04 | Sunt 9 categorii de bază: Alimente, Restaurante și cafenele, Transport, Casă și utilități, Sănătate, Cumpărături, Timp liber, Educație și Altele. Fiecare utilizator își poate adăuga și categorii proprii. Fiecare produs are exact o categorie. | CF-07, CF-17 |
 | R-05 | Înainte ca un document să fie șters, utilizatorul trebuie să confirme. | CF-09 |
 | R-06 | O sumă trecută de mână e mai mare decât 0 și are cel mult două zecimale. Data plății e cel târziu azi. | CF-08, CF-13 |
 | R-07 | O cheltuială manuală are dată, dar nu are oră. | CF-13 |
 | R-08 | Cine nu și-a confirmat adresa de email nu poate intra în cont. | CF-11 |
 | R-09 | Într-o lună, sumele pe categorii adunate dau totalul lunii, iar procentele adunate dau 100%, cu o mică abatere de rotunjire. | CF-15, CN-02 |
+| R-10 | Utilizatorul își poate scoate categoriile (cele de bază doar se ascund) și le poate reordona, dar nu le poate redenumi. O categorie folosită de cel puțin un produs nu poate fi scoasă, iar Altele nu poate fi scoasă niciodată. Două categorii nu pot avea același nume. | CF-17 |
 
 ## Ipoteze
 
@@ -45,6 +46,7 @@ așteaptă o decizie, iar propunerile AI n-au fost încă discutate în echipă.
 | Q-07 | Dacă o valoare nesigură e de fapt corectă, cum scapă utilizatorul de marcajul „de verificat” fără s-o modifice? | Altfel ar trebui să rescrie o valoare corectă doar ca să poată confirma | Echipa, în Faza 2 |
 | Q-08 | Ce se întâmplă dacă același bon e încărcat de două ori, de exemplu de doi colegi? | Apar dubluri în totaluri și în export | Echipa, în Faza 3 |
 | Q-09 | Cine hotărăște tipul documentului (bon, factură, chitanță): motorul OCR, utilizatorul sau amândoi? | Tipul se folosește la filtrare, deci trebuie să știm de unde vine | Echipa, în Faza 2 |
+| Q-10 | Există un număr maxim de categorii proprii? | Fără limită, lista oferită la încărcare și cea trimisă motorului OCR pot crește oricât | Echipa, în Faza 3|
 
 ## Propuneri AI, nediscutate încă
 
