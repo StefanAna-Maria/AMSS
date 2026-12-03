@@ -22,6 +22,7 @@ le-am rulat. Numele, firmele și sumele sunt inventate și le continuă pe cele 
 | D-09 | Exportul are un moment al generării, iar conținutul lui rămâne cel de atunci. | Exportul e doar o privire asupra evidenței, recalculată la fiecare cerere. | Contabilul primește un fișier la un moment dat. Întrebarea Q-03, ce facem cu un document corectat după export, are sens doar dacă știm ce conținea fișierul trimis. | ED-08 |
 | D-10 | În domeniu, documentul există de la încărcare, în orice stare. | Documentul există doar după confirmare. Până atunci e doar o citire în curs. | EA-05 vorbește despre „un bon al firmei rămas cu valori de verificat”. Ca să putem spune că e al firmei și că nu intră în export, trebuie să fie un document. | ED-08 |
 | D-11 | Tipul documentului îl alege utilizatorul. | Tipul îl propune motorul OCR. | CF-02 nu trece tipul printre valorile întoarse de motorul OCR. Vezi Q-09. | - |
+| D-12 | O categorie e identificată de sistem: cele de bază printr-un cod fix, cele proprii printr-un identificator dat la creare. Numele e doar ce se afișează. | Categoria e identificată de numele ei. | Aplicația e în română sau engleză (CN-06), deci aceeași categorie de bază poate avea două nume. În plus, „Sală”, „SALA” și „sala” trebuie să fie aceeași categorie. Iar dacă se adaugă vreodată redenumirea, liniile vechi trebuie să urmeze noul nume. | ED-09 |
 
 La D-07 am cântărit serios și alternativa, pentru că o cheltuială manuală nu trece prin extragere
 și verificare. Am ales varianta cu o linie pentru că păstrează vocabularul din Faza 1, unde
@@ -163,3 +164,22 @@ Cu alternativa la D-09 (exportul ca privire recalculată) n-am putea spune că f
 contabil diferă de evidență cu 15,00 lei.
 
 Verifică: D-09, D-10, RD-07, RD-12. Stare: propus.
+
+### ED-09. O categorie proprie
+
+Dat fiind că Andrei are cele 9 categorii de bază, iar în noiembrie a cheltuit 425,68 lei,
+când își adaugă categoria „Sală de sport” și confirmă pe ea un abonament de 150,00 lei,
+atunci:
+
+- totalul lui noiembrie ajunge la 575,68 lei, iar „Sală de sport” apare în categoriile lunii cu
+  150,00 lei;
+- dacă încearcă să mai adauge „SALA DE SPORT”, nu poate: e același nume;
+- dacă încearcă să scoată „Sală de sport”, nu poate, pentru că abonamentul o folosește (RD-14);
+- dacă mută întâi abonamentul la Altele, poate scoate categoria. Totalul lunii rămâne 575,68 lei,
+  iar Altele crește cu 150,00 lei.
+
+Cu alternativa la D-12 (identitate după nume), „Sală de sport” și „SALA DE SPORT” ar fi două
+categorii diferite, iar aceeași categorie de bază ar fi alta în română și alta în engleză.
+
+Verifică: D-12, RD-06, RD-09, RD-14. Stare: propus.
+
