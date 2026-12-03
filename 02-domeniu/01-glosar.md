@@ -28,9 +28,12 @@ regulă din Faza 1, ori o decizie din această etapă.
 | Plata | Cum s-a plătit: numerar, card sau transfer. | CF-13 |
 | Notă | Un text liber, opțional, adăugat de utilizator. | CF-08, CF-13 |
 | Linie (produs) | Un rând de pe document: o denumire, o sumă și o categorie. În Faza 1 apare ca „produs”. | CF-02, D-05 |
-| Categorie | Una dintre cele 9 etichete fixe ale aplicației, de exemplu Alimente sau Altele. | CF-07, R-04 |
+| Categorie | Eticheta pusă pe o linie, ca să știm pe ce s-a cheltuit. E o categorie de bază sau o categorie proprie a utilizatorului. | CF-07, R-04, D-12 |
+| Categorie de bază | Una dintre cele 9 categorii pe care le are orice utilizator: Alimente, Restaurante și cafenele, Transport, Casă și utilități, Sănătate, Cumpărături, Timp liber, Educație, Altele. | QD-01 |
+| Categorie proprie | O categorie pe care utilizatorul și-a adăugat-o singur, de exemplu „Sală de sport”. | QD-01, D-12 |
 
-Lista completă a celor 9 categorii nu apare în Faza 1 (vezi QD-01).
+Lista celor 9 categorii de bază și regulile pentru categoriile proprii vin din aplicație (QD-01,
+închisă pe 29.11.2026, vezi [../04-verificare/06-intrebari-deschise.md](../04-verificare/06-intrebari-deschise.md)).
 
 ## Extragerea și verificarea
 
