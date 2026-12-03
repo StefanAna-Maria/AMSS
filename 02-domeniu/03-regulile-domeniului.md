@@ -17,7 +17,7 @@ jos rămâne de făcut (QD-01).
 | RD-03 | O valoare citită cu siguranța sub 0,8 primește marcajul „de verificat”. La exact 0,8 nu îl primește. | R-02, I-08 | Stabilit |
 | RD-04 | Totalul unui document se potrivește dacă e egal, la ban, cu suma liniilor lui. | R-03, I-10 | Stabilit. „La ban” e Ipoteză (I-10) |
 | RD-05 | Un document poate fi confirmat doar dacă nicio valoare a lui nu are marcajul „de verificat” și totalul se potrivește. Un document confirmat respectă condițiile acestea cât timp rămâne confirmat, inclusiv după o corectare. | R-03, CF-06, CF-08 | Stabilit |
-| RD-06 | Fiecare linie are exact o categorie, dintre cele 9. Dacă nu se știe alta, e Altele. | R-04, CF-07 | Stabilit |
+| RD-06 | Fiecare linie are exact o categorie, dintre categoriile utilizatorului: cele de bază sau cele proprii. Dacă nu se știe alta, e Altele. | R-04, CF-07 | Stabilit |
 | RD-07 | În evidența unui cont intră doar documentele confirmate. Lista, totalurile și exportul se uită doar în evidență. | CF-06, I-05 | Ipoteză (I-05) |
 | RD-08 | Un document ține de luna în care cade data documentului, după fusul orar al utilizatorului. Data încărcării nu contează. | CN-02 | Stabilit pentru fusul orar. „Data documentului, nu a încărcării” e Propunere AI (D-08) |
 | RD-09 | Totalul lunii e suma totalurilor documentelor din evidență care țin de luna aceea. Suma pe o categorie e suma liniilor din categoria aceea, din aceleași documente. Sumele pe categorii adunate dau totalul lunii. | R-09, CF-15 | Stabilit |
@@ -25,6 +25,7 @@ jos rămâne de făcut (QD-01).
 | RD-11 | Un document se șterge doar după ce utilizatorul confirmă ștergerea. Odată șters, dispare definitiv din evidență, cu liniile și imaginea-sursă. | R-05, CF-09 | Stabilit. „Cu liniile și imaginea-sursă” e Propunere AI |
 | RD-12 | Exportul unei firme pentru o lună cuprinde exact documentele din evidența firmei care țin de luna aceea. | CF-10, I-02, I-03 | Ipoteză |
 | RD-13 | Un utilizator care nu și-a confirmat adresa de email nu poate intra în aplicație. | R-08 | Stabilit. E în afara nucleului |
+| RD-14 | Utilizatorul își poate adăuga categorii și le poate scoate. O categorie de bază scoasă doar se ascunde, una proprie se șterge. O categorie folosită de vreo linie a unui document al utilizatorului nu se poate scoate. Altele nu se poate scoate niciodată. Categoriile nu se redenumesc. | QD-01 | Stabilit |
 
 ## Ce observăm
 
@@ -67,3 +68,6 @@ echipei.
 Până la un răspuns, lucrăm cu aceste ipoteze: o linie are sumă mai mare decât 0 (QD-02), un
 document are cel puțin o linie (QD-04), un utilizator e membru în cel mult o firmă (QD-05), iar
 categoria nu are siguranță și nu blochează confirmarea (QD-07).
+
+Toate întrebările QD-01–QD-07 au primit răspuns pe 03.12.2026, în
+[../04-verificare/06-intrebari-deschise.md](../04-verificare/06-intrebari-deschise.md).
