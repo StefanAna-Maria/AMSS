@@ -4,7 +4,7 @@ Deciziile de mai jos răspund întrebărilor lăsate deschise pentru Faza 3 în
 [../01-problema/04-ipoteze-si-intrebari.md](../01-problema/04-ipoteze-si-intrebari.md) și
 [../02-domeniu/04-distinctii-si-alternative.md](../02-domeniu/04-distinctii-si-alternative.md):
 `Q-01`, `Q-02`, `Q-03`, `Q-04`, `Q-05` și `Q-08`. Toate sunt marcate **`Propunere AI`** până le
-discută și le validează echipa.
+discută și le validează echipa. `DP-06` și `DP-07` au fost adăugate pe 04.12.2026, după `CV-07`: răspund la `QD-01` / `CF-17` și la `Q-10`.
 
 ## Deciziile propuse (`DP-01`–`DP-07`)
 
@@ -59,4 +59,8 @@ următoare:
      și `TR-07` trebuie nuanțată pe tipul documentului;
    - `QD-05`–`QD-07` și schema exactă a fișierului SAGA (`Q-04`), de confirmat înainte de orice
      prototip de export.
+     UPDATAT: 
+   3. **Întrebările de domeniu `QD-01`–`QD-07`:** închise pe 04.12.2026, cu răspunsurile verificate în
+   aplicație, în [../04-verificare/06-intrebari-deschise.md](../04-verificare/06-intrebari-deschise.md).
+   Rămâne deschis formatul fișierului SAGA (`Q-04`).
 
