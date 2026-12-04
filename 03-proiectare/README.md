@@ -24,13 +24,13 @@ de date, framework-uri sau clase de cod.
    fluxul documentelor neconfirmate (`C-02`) de evidența confirmată (`C-04`).
 2. Cele trei sisteme externe (Motorul OCR, SAGA, Serviciul de email) sunt izolate în spatele unor
    componente dedicate (`C-03`, `C-06`, `C-01`), cu contracte clare și tratare explicită a eșecurilor.
-3. Corectitudinea datelor și izolarea între conturi sunt păzite prin 6 invarianți (`INV-01`–`INV-06`)
-   și 6 contracte de operații (`OP-01`–`OP-06`) cu precondiții, postcondiții și cazuri de eșec.
+3. Corectitudinea datelor și izolarea între conturi sunt păzite prin 7 invarianți (`INV-01`–`INV-07`)
+   și 8 contracte de operații (`OP-01`–`OP-08`) cu precondiții, postcondiții și cazuri de eșec.
 4. Ciclul de viață al documentului acoperă cele 5 stări din domeniu (`Încărcat`, `În procesare`,
    `De verificat`, `Confirmat`, `Eroare`), prin 10 tranziții permise (`TR-01`–`TR-10`) și un set
    explicit de tranziții interzise.
 5. Întrebările lăsate din etapele anterioare pentru Faza 3 (`Q-01`–`Q-05`, `Q-08`) primesc propuneri
-   de proiectare cu alternative evaluate (`DP-01`–`DP-05`), marcate `Propunere AI` până la decizia
+   de proiectare cu alternative evaluate (`DP-01`–`DP-07`), marcate `Propunere AI` până la decizia
    echipei.
 
 ## Etichete și identificatori
