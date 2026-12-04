@@ -14,7 +14,7 @@ interne. Prin confirmare înțelegem salvarea documentului după verificare.
 | CF-05 | Totalul | Sistemul arată cât fac produsele adunate și dacă suma se potrivește cu totalul de pe document. Dacă nu, arată diferența. | Stabilit (ce înseamnă „se potrivește”: I-10) |
 | CF-06 | Confirmarea | Documentul se poate confirma doar dacă nu mai are valori de verificat și totalul se potrivește. După confirmare apare în listă și în totaluri. | Stabilit |
 | CF-07 | Categoriile | Fiecare produs are una din cele 9 categorii ale aplicației, de exemplu Alimente, sau o categorie proprie (CF-17). Implicit e Altele. Lista completă intră în glosarul domeniului. | Stabilit |
-| CF-08 | Corectarea după confirmare | Utilizatorul poate schimba magazinul, data, suma, categoria, plata și nota. Se aplică aceleași validări ca la adăugare, iar lista și totalurile se actualizează. | Stabilit |
+| CF-08 | Corectarea după confirmare | Utilizatorul poate schimba magazinul, data, plata și nota documentului, iar pe fiecare linie suma și categoria ei (QD-06). Se aplică aceleași validări ca la adăugare, iar lista și totalurile se actualizează. | Stabilit |
 | CF-09 | Ștergerea | Sistemul întreabă „Ștergi documentul?”. După confirmare, documentul dispare din listă și din totaluri. | Stabilit |
 | CF-10 | Exportul (B2B) | Pentru o firmă și o lună, sistemul face un fișier cu documentele confirmate ale firmei, pe care contabilul îl poate importa în SAGA. | Ipoteză (I-01 la I-03) |
 
@@ -28,7 +28,7 @@ interne. Prin confirmare înțelegem salvarea documentului după verificare.
 | CF-14 | Consultarea | Utilizatorul vede documentele lunii grupate pe zile, cu suma fiecărei zile, totalul lunii față de luna trecută, detaliul unui document și un filtru după tip (bonuri, facturi, chitanțe, manuale). | Stabilit |
 | CF-15 | Categoriile lunii | Pentru fiecare categorie în care a cheltuit luna asta, utilizatorul vede suma și ce procent e din totalul lunii, de la cea mai mare la cea mai mică. Sumele pe categorii adunate dau totalul lunii (R-09). | Stabilit |
 | CF-16 | Ștergerea contului | După confirmare se șterg definitiv contul, sesiunile și documentele. | Stabilit |
-| CF-17 | Categoriile utilizatorului | Pe lângă cele 9 categorii de bază, utilizatorul își poate adăuga categorii proprii. Utilizatorul poate scoate orice categorie, de bază sau proprie, și le poate pune în ordinea dorită. | Stabilit |
+| CF-17 | Categoriile utilizatorului | Pe lângă cele 9 categorii de bază, utilizatorul își poate adăuga categorii proprii. Utilizatorul poate scoate orice categorie, de bază sau proprie,cu excepțiile din R-10, și le poate pune în ordinea dorită. | Stabilit |
 
 ## Cerințe nefuncționale
 
