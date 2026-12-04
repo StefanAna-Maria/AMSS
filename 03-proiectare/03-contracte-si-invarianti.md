@@ -12,7 +12,7 @@ se tratează eșecurile.
 | `INV-01` | Un document aparține exact unui cont (personal sau de firmă), stabilit la creare și nemodificabil. | `RD-01`, `REL-03`, `D-01` (`Stabilit`; „nemodificabil” este `Propunere AI`) | `C-02`, `C-04` |
 | `INV-02` | **Izolarea între conturi:** nicio operație nu citește, modifică sau șterge documente ori exporturi din alt cont decât contul personal al utilizatorului sau contul firmei în care acesta este membru. Un document din alt cont se comportă ca și cum nu ar exista. | `RD-02`, `CN-01`, `I-04` (`Stabilit` pentru personal, `Ipoteză` pentru firmă) | `C-01` (verificare), `C-02`, `C-04`, `C-05`, `C-06` (aplicare) |
 | `INV-03` | Orice document în starea `Confirmat` are zero câmpuri cu marcajul `de verificat` și respectă `totalul documentului == suma liniilor` la ban, fără toleranță. | `RD-04`, `RD-05`, `I-10` (`Stabilit`; „la ban” este `Ipoteză`) | `C-04` |
-| `INV-04` | Fiecare linie a unui document confirmat (și orice sumă introdusă manual) are sumă `> 0` cu cel mult 2 zecimale și exact o categorie a utilizatorului (`RD-06`), iar o linie de `reducere` a unui document scanat poate fi negativă (`QD-02`); `data documentului <= azi` (după fusul orar al utilizatorului). | `RD-06`, `RD-10`, `I-07`, `CN-02` (`Stabilit`; `> 0` pentru toate liniile depinde de `QD-02`) | `C-04`, `C-03` (implicit `Altele`) |
+| `INV-04` | Totalul unui document confirmat e mai mare decât 0. Fiecare linie are cel mult 2 zecimale și exact o categorie a utilizatorului (`RD-06`); suma ei e mai mare decât 0, cu excepția liniilor de reducere ale unui document scanat, care pot fi negative (`QD-02`). Orice sumă introdusă manual e mai mare decât 0. `data documentului <= azi` (după fusul orar al utilizatorului). | `RD-06`, `RD-10`, `I-07`, `CN-02`, `QD-02` (`Stabilit`) | `C-04`, `C-03` (implicit `Altele`) |
 | `INV-05` | Evidența unui cont conține exclusiv documente în starea `Confirmat`. Pentru orice cont și orice lună calendaristică (după `data documentului`), suma totalurilor documentelor din evidență este egală la ban cu suma totalurilor pe categoriile utilizatorului. | `RD-07`, `RD-08`, `RD-09`, `I-05` (`Ipoteză` pentru evidență, `Stabilit` pentru egalitatea sumelor) | `C-04`, `C-05` |
 | `INV-06` | `Imaginea-sursă` a unui document scanat și conținutul unui `Export` deja generat sunt imuabile: odată create, nu se mai modifică (decât prin ștergerea definitivă a documentului, în cazul imaginii-sursă). | `D-03`, `D-09`, `RD-11` (`Propunere AI`) | `C-02` (`imaginea-sursă`), `C-06` (`Export`) |
 | `INV-07` | Orice linie a unui document din evidență are o categorie care există pentru utilizatorul ei: una de bază (chiar dacă e ascunsă) sau una proprie neștearsă. | `RD-06`, `RD-14`, `R-10` (`Stabilit`; verificat în model: `PR-14`, `PR-15`) | `C-04` |
@@ -65,8 +65,7 @@ se tratează eșecurile.
        iar `valoarea curentă` este inițializată cu `valoarea citită` (`D-04`).
     2. Valorile cu `siguranta < 0,8` primesc marcajul `de verificat`; valorile cu `siguranta >= 0,8`
        nu primesc marcaj (`RD-03`, `I-08`, `ED-04`).
-    3. Orice linie fără categorie validă primește categoria implicită `Altele` (`RD-06`).
-    4. Se calculează `suma liniilor` și `diferența = totalul documentului - suma liniilor` (`CF-05`).
+    3. Orice linie fără categorie validă (lipsă sau care nu e a utilizatorului) primește categoria implicită `Altele`, cu marcajul `de verificat` (`RD-06`, `QD-07`).    4. Se calculează `suma liniilor` și `diferența = totalul documentului - suma liniilor` (`CF-05`).
     5. Documentul trece în starea `De verificat` (`TR-03`) și rămâne în afara evidenței (`INV-05`).
   - **La eșec (timeout `I-09`, serviciu indisponibil sau document ilizibil):**
     1. Documentul trece în starea `Eroare` (`TR-04`).
@@ -90,7 +89,7 @@ se tratează eșecurile.
 - **Precondiții:**
   1. Utilizatorul are acces în contul documentului (`C-01`, `INV-02`).
   2. Documentul se află în starea `De verificat` sau `Confirmat`.
-  3. Fiecare sumă modificată sau adăugată respectă `RD-10` (`> 0`, cel mult 2 zecimale), o `categorie`     nou aleasă este una dintre categoriile disponibile ale utilizatorului, nu una ascunsă (`RD-06`, `R-      10`), iar `data documentului <= azi` (`RD-10`, `INV-04`).
+    3. Fiecare sumă scrisă de utilizator respectă `RD-10` (`> 0`, cel mult 2 zecimale), cu excepția unei linii de reducere a unui document scanat, care poate fi negativă (`QD-02`); o `categorie` nou aleasă este una dintre categoriile disponibile ale utilizatorului, nu una ascunsă (`RD-06`, `R-10`); `data documentului <= azi` (`RD-10`, `INV-04`).
 - **Postcondiții:**
   1. Pentru fiecare câmp scanat modificat: `valoarea citită` și `siguranta` rămân neschimbate
      (`D-04`), `valoarea curentă` devine noua valoare, iar marcajul devine `corectat` (`CF-04`,
@@ -204,8 +203,7 @@ se tratează eșecurile.
 - **Precondiții:**
   1. Utilizatorul are adresa de email confirmată (`RD-13`).
   2. `nume`, fără spațiile de la capete, are între 1 și 30 de caractere.
-  3. Niciuna dintre categoriile utilizatorului nu are același nume, fără să conteze literele mari
-     sau diacriticele: „Sală”, „SALA” și „sala” sunt același nume (`R-10`, `D-12`).
+  3. Niciuna dintre categoriile disponibile ale utilizatorului (de bază neascunse sau proprii) nu are același nume, fără să conteze literele mari sau diacriticele: „Sală”, „SALA” și „sala” sunt același nume (`R-10`, `D-12`).
 - **Postcondiții:**
   1. Dacă `nume` e al unei categorii de bază ascunse, ea redevine disponibilă; nu se creează o
      categorie nouă.
