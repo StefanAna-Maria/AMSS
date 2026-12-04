@@ -33,7 +33,11 @@ fiecare și cum se comportă sistemul nostru când granița eșuează.
   - orice valoare citită cu `siguranta < 0,8` primește marcajul `de verificat`; la `siguranta >= 0,8`
     nu primește marcaj (`RD-03`, `I-08`, `ED-04`);
   - `valoarea curentă` pornește egală cu `valoarea citită`, iar ambele sunt păstrate separat (`D-04`);
-  - `C-03` trimite motorului OCR lista categoriilor disponibile ale utilizatorului: cele de bază pe care     nu le-a ascuns și cele proprii (`RD-06`, `REL-09`). Dacă `categorie_propusa lipsește` sau nu e una        dintre ele, `C-03` atribuie categoria implicită `Altele`, cu siguranța sub prag, deci cu marcajul `de     verificat` (`QD-07`, închisă). Înainte de confirmare, utilizatorul acceptă `Altele` sau alege altă        categorie (`OP-03`).
+  - `C-03` trimite motorului OCR lista categoriilor disponibile ale utilizatorului: cele de bază pe care
+    nu le-a ascuns și cele proprii (`RD-06`, `REL-09`). Dacă `categorie_propusa` lipsește sau nu e una
+    dintre ele, `C-03` atribuie categoria implicită `Altele`, cu siguranța sub prag, deci cu marcajul
+    `de verificat` (`QD-07`, închisă). Înainte de confirmare, utilizatorul acceptă `Altele` sau alege
+    altă categorie (`OP-03`).
   - siguranța mare nu este tratată ca o garanție de corectitudine (`P-03`); potrivirea dintre
     `totalul documentului` și `suma liniilor` rămâne verificată ulterior de `C-04` (`RD-04`).
 
