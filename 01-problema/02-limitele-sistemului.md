@@ -12,7 +12,7 @@ Analiza urmărește drumul unui document:
 | Extragere | Așteaptă și vede în ce etapă e citirea | Trimite documentul la motorul OCR, arată cum avansează și spune dacă a eșuat | Motorul OCR întoarce valorile, fiecare cu un grad de siguranță |
 | Verificare și corecție | Corectează valorile marcate | Marchează valorile nesigure și compară produsele adunate cu totalul | Nu intervine |
 | Confirmare | Cere salvarea | O permite doar dacă nu mai e nimic de verificat și totalul se potrivește. Documentul intră în evidență, cu poza atașată | Nu intervine |
-| Categorisire | Poate schimba categoria unui produs (când anume, vezi Q-06) | Fiecare produs are o categorie, iar sumele pe categorii se recalculează | Categoria o propune motorul OCR |
+| Categorisire | Poate schimba categoria unui produs, înainte și după confirmare. Își adaugă, scoate și reordonează categoriile (CF-17) | Fiecare produs are o categorie, iar sumele pe categorii se recalculează | Motorul OCR propune una dintre categoriile utilizatorului |
 | Export (B2B, ipoteză) | Cere exportul pe o lună (sau se face automat, vezi Q-04) | Face fișierul cu documentele confirmate ale firmei | Contabilul importă fișierul în SAGA |
 
 Tot în nucleu intră corectarea unui document deja confirmat și ștergerea lui.
