@@ -138,7 +138,7 @@ fișierul și îl importă manual (`I-01`).
    sisteme externe → `C-01` și `C-03` → `C-04` → `C-02`, `C-05`, `C-06`. Nu există dependență inversă
    de la `C-04` către `C-02`, `C-05` sau `C-06`, ceea ce permite verificarea separată a regulilor de
    evidență fără a aduce în discuție OCR-ul sau exportul contabil.
-5. 5. **Categoriile stau în `C-04` (`DP-06`).** Scoaterea unei categorii cere să știm dacă o folosește
+5. **Categoriile stau în `C-04` (`DP-06`).** Scoaterea unei categorii cere să știm dacă o folosește
    vreo linie din evidență, iar confirmarea unei linii cere să știm dacă categoria ei există. Dacă le-am
    pune într-o componentă separată, `C-07`, ea ar depinde de `C-04` pentru prima întrebare, iar `C-04`
    de ea pentru a doua: un ciclu. Păstrându-le în `C-04`, `INV-07` e impus într-un singur loc, iar
