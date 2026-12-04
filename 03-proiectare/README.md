@@ -30,7 +30,8 @@ de date, framework-uri sau clase de cod.
    `De verificat`, `Confirmat`, `Eroare`), prin 10 tranziții permise (`TR-01`–`TR-10`) și un set
    explicit de tranziții interzise.
 5. Întrebările lăsate din etapele anterioare pentru Faza 3 (`Q-01`–`Q-05`, `Q-08`) primesc propuneri
-   de proiectare cu alternative evaluate (`DP-01`–`DP-07`), marcate `Propunere AI` până la decizia
+   de proiectare cu alternative evaluate (`DP-01`–`DP-05`), iar categoriile proprii (`QD-01`, `CF-17`)
+   și limita lor (`Q-10`) primesc `DP-06` și `DP-07`. Toate sunt marcate `Propunere AI` până la decizia
    echipei.
 
 ## Etichete și identificatori
