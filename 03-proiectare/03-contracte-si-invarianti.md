@@ -5,24 +5,25 @@ finalizată a sistemului. Contractele stabilesc, pentru fiecare operație princi
 apela, ce trebuie să fie adevărat înainte (precondiții), ce se garantează după (postcondiții) și cum
 se tratează eșecurile.
 
-## Invarianții sistemului (`INV-01`–`INV-06`)
+## Invarianții sistemului (`INV-01`–`INV-07`)
 
 | ID | Invariant | Surse și etichetă | Componente care îl păzesc |
 |----|-----------|-------------------|---------------------------|
 | `INV-01` | Un document aparține exact unui cont (personal sau de firmă), stabilit la creare și nemodificabil. | `RD-01`, `REL-03`, `D-01` (`Stabilit`; „nemodificabil” este `Propunere AI`) | `C-02`, `C-04` |
 | `INV-02` | **Izolarea între conturi:** nicio operație nu citește, modifică sau șterge documente ori exporturi din alt cont decât contul personal al utilizatorului sau contul firmei în care acesta este membru. Un document din alt cont se comportă ca și cum nu ar exista. | `RD-02`, `CN-01`, `I-04` (`Stabilit` pentru personal, `Ipoteză` pentru firmă) | `C-01` (verificare), `C-02`, `C-04`, `C-05`, `C-06` (aplicare) |
 | `INV-03` | Orice document în starea `Confirmat` are zero câmpuri cu marcajul `de verificat` și respectă `totalul documentului == suma liniilor` la ban, fără toleranță. | `RD-04`, `RD-05`, `I-10` (`Stabilit`; „la ban” este `Ipoteză`) | `C-04` |
-| `INV-04` | Fiecare linie a unui document confirmat (și orice sumă introdusă manual) are sumă `> 0` cu cel mult 2 zecimale și exact una dintre cele 9 categorii; `data documentului <= azi` (după fusul orar al utilizatorului). | `RD-06`, `RD-10`, `I-07`, `CN-02` (`Stabilit`; `> 0` pentru toate liniile depinde de `QD-02`) | `C-04`, `C-03` (implicit `Altele`) |
-| `INV-05` | Evidența unui cont conține exclusiv documente în starea `Confirmat`. Pentru orice cont și orice lună calendaristică (după `data documentului`), suma totalurilor documentelor din evidență este egală la ban cu suma totalurilor pe cele 9 categorii. | `RD-07`, `RD-08`, `RD-09`, `I-05` (`Ipoteză` pentru evidență, `Stabilit` pentru egalitatea sumelor) | `C-04`, `C-05` |
+| `INV-04` | Fiecare linie a unui document confirmat (și orice sumă introdusă manual) are sumă `> 0` cu cel mult 2 zecimale și exact o categorie a utilizatorului (`RD-06`), iar o linie de `reducere` a unui document scanat poate fi negativă (`QD-02`); `data documentului <= azi` (după fusul orar al utilizatorului). | `RD-06`, `RD-10`, `I-07`, `CN-02` (`Stabilit`; `> 0` pentru toate liniile depinde de `QD-02`) | `C-04`, `C-03` (implicit `Altele`) |
+| `INV-05` | Evidența unui cont conține exclusiv documente în starea `Confirmat`. Pentru orice cont și orice lună calendaristică (după `data documentului`), suma totalurilor documentelor din evidență este egală la ban cu suma totalurilor pe categoriile utilizatorului. | `RD-07`, `RD-08`, `RD-09`, `I-05` (`Ipoteză` pentru evidență, `Stabilit` pentru egalitatea sumelor) | `C-04`, `C-05` |
 | `INV-06` | `Imaginea-sursă` a unui document scanat și conținutul unui `Export` deja generat sunt imuabile: odată create, nu se mai modifică (decât prin ștergerea definitivă a documentului, în cazul imaginii-sursă). | `D-03`, `D-09`, `RD-11` (`Propunere AI`) | `C-02` (`imaginea-sursă`), `C-06` (`Export`) |
+| `INV-07` | Orice linie a unui document din evidență are o categorie care există pentru utilizatorul ei: una de bază (chiar dacă e ascunsă) sau una proprie neștearsă. | `RD-06`, `RD-14`, `R-10` (`Stabilit`; verificat în model: `PR-14`, `PR-15`) | `C-04` |
 
 > **Observație privind `INV-05`:** Așa cum arată analiza domeniului
 > ([../02-domeniu/03-regulile-domeniului.md](../02-domeniu/03-regulile-domeniului.md)), egalitatea
-> dintre totalul lunii și suma totalurilor pe cele 9 categorii decurge direct din `INV-03` și
+> dintre totalul lunii și suma totalurilor pe categoriile utilizatorului decurge direct din `INV-03` și
 > `INV-04`. O formulăm separat ca invariant de verificat în Faza 4, inclusiv pentru a măsura impactul
 > schimbării `S-01`.
 
-## Contractele operațiilor (`OP-01`–`OP-06`)
+## Contractele operațiilor (`OP-01`–`OP-08`)
 
 ### `OP-01`: Încărcarea unui document scanat
 
@@ -89,8 +90,7 @@ se tratează eșecurile.
 - **Precondiții:**
   1. Utilizatorul are acces în contul documentului (`C-01`, `INV-02`).
   2. Documentul se află în starea `De verificat` sau `Confirmat`.
-  3. Fiecare sumă modificată sau adăugată respectă `RD-10` (`> 0`, cel mult 2 zecimale), categoria
-     este una dintre cele 9 (`RD-06`), iar `data documentului <= azi` (`RD-10`, `INV-04`).
+  3. Fiecare sumă modificată sau adăugată respectă `RD-10` (`> 0`, cel mult 2 zecimale), o `categorie`     nou aleasă este una dintre categoriile disponibile ale utilizatorului, nu una ascunsă (`RD-06`, `R-      10`), iar `data documentului <= azi` (`RD-10`, `INV-04`).
 - **Postcondiții:**
   1. Pentru fiecare câmp scanat modificat: `valoarea citită` și `siguranta` rămân neschimbate
      (`D-04`), `valoarea curentă` devine noua valoare, iar marcajul devine `corectat` (`CF-04`,
@@ -195,11 +195,59 @@ se tratează eșecurile.
   - Cont personal (B2C): operația este respinsă (`I-03`).
   - Zero documente `Confirmat` ale firmei în luna cerută: nu se generează un fișier gol; utilizatorul
     primește un mesaj clar (`CN-06`).
+    
+### `OP-07`: Adăugarea unei categorii
+
+- **Componentă responsabilă:** `C-04: Validare și Evidență` (cu verificare de acces prin `C-01`).
+- **Cine apelează:** Utilizator autentificat.
+- **Date de intrare:** `nume`.
+- **Precondiții:**
+  1. Utilizatorul are adresa de email confirmată (`RD-13`).
+  2. `nume`, fără spațiile de la capete, are între 1 și 30 de caractere.
+  3. Niciuna dintre categoriile utilizatorului nu are același nume, fără să conteze literele mari
+     sau diacriticele: „Sală”, „SALA” și „sala” sunt același nume (`R-10`, `D-12`).
+- **Postcondiții:**
+  1. Dacă `nume` e al unei categorii de bază ascunse, ea redevine disponibilă; nu se creează o
+     categorie nouă.
+  2. Altfel, se creează o categorie proprie cu identificator nou (`D-12`), a utilizatorului
+     (`REL-09`), aceeași în contul personal și în cel de firmă.
+  3. Categoria apare în listă înaintea lui `Altele` și e trimisă motorului OCR de la următoarea
+     citire (`OP-02`).
+  4. Evidența, totalurile și exporturile nu se schimbă.
+- **Caz de eșec:**
+  - Nume gol sau mai lung de 30 de caractere: respins, cu mesaj clar (`CN-06`).
+  - Nume deja existent: respins; nicio categorie nu se schimbă.
+
+### `OP-08`: Scoaterea unei categorii
+
+- **Componentă responsabilă:** `C-04: Validare și Evidență` (cu verificare de acces prin `C-01`).
+- **Cine apelează:** Utilizator autentificat.
+- **Date de intrare:** `categorie_id`.
+- **Precondiții:**
+  1. Categoria e una de bază sau una proprie a utilizatorului (`INV-02`).
+  2. Categoria nu e `Altele` (`R-10`).
+  3. Nicio linie a unui document al utilizatorului, din contul personal sau din cel de firmă, nu
+     folosește categoria (`RD-14`, `INV-07`).
+- **Postcondiții:**
+  1. O categorie de bază e ascunsă: nu mai e oferită la documente noi și nu mai e trimisă motorului
+     OCR, dar continuă să existe (`INV-07`).
+  2. O categorie proprie e ștearsă definitiv.
+  3. Evidența, totalurile și exporturile nu se schimbă.
+- **Caz de eșec:**
+  - `Altele`: respinsă.
+  - Categorie folosită: respinsă; utilizatorul află câte documente o folosesc și că trebuie să le
+    mute întâi pe altă categorie (`CN-06`).
+  - Categoria altui utilizator: se comportă ca și cum n-ar exista (`INV-02`).
+
+> **Reordonarea categoriilor** nu schimbă nicio sumă și nu are invarianți, așa că nu îi scriem
+> contract. Lista primită trebuie să conțină exact categoriile disponibile ale utilizatorului, o
+> singură dată fiecare.
+    
 
 > **Notă privind cheltuiala manuală (`CF-13`, `D-07`, `TR-09`):** Adăugarea unei cheltuieli manuale
 > intră direct în `C-04` (fără a trece prin `C-02` sau `C-03`), cu verificare de acces prin `C-01`,
 > suport pentru `cheie_idempotenta` (`CN-04`) și validare conform `INV-04` (o singură linie cu sumă
-> `> 0`, cel mult 2 zecimale, categorie din cele 9, `data documentului <= azi`, fără oră și fără
+> `> 0`, cel mult 2 zecimale, o categorie disponibilă a utilizatorului, `data documentului <= azi`, fără oră și fără
 > `imagine-sursă`, `ED-07`). Deoarece `totalul documentului` este egal cu suma singurei linii și nu
 > există marcaje OCR, `INV-03` este îndeplinit automat la intrarea în evidență.
 
