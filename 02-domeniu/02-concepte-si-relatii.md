@@ -57,7 +57,7 @@ Două valori egale sunt interschimbabile. Nu au istoric propriu.
 | ID | Relația | Câte | Etichetă |
 |----|---------|------|----------|
 | REL-01 | Utilizatorul are un cont personal | Exact unul. Contul personal are exact un utilizator | Stabilit (R-01) |
-| REL-02 | Utilizatorul e membru într-un cont de firmă | Zero sau unul. Contul de firmă are cel puțin un membru | Ipoteză (QD-05) |
+| REL-02 | Utilizatorul e membru într-un cont de firmă | Zero sau unul. Contul de firmă are cel puțin un membru | Stabilit (QD-05) |
 | REL-03 | Documentul aparține unui cont | Exact unul, stabilit la creare. Nu se mută | Stabilit (R-01, CF-12). „Nu se mută” e Propunere AI |
 | REL-04 | Documentul scanat pornește dintr-o imagine-sursă | Exact una. Cheltuiala manuală nu are | Stabilit (CF-01, CF-13) |
 | REL-05 | Documentul are linii | Una sau mai multe. Cheltuiala manuală are exact una | Propunere AI (D-07, QD-04) |
@@ -76,12 +76,12 @@ REL-08 nu e cerută în Faza 1. O propunem pentru că I-04 lasă orice membru s�
 | Tipul | Bon, factură sau chitanță | Cheltuială adăugată manual | Nu (vezi D-11) |
 | Magazin | Citit | Nu are | Da |
 | Data | Citită | Scrisă de utilizator, cel târziu azi | Da, la cel scanat |
-| Ora | Citită | Nu are (R-07) | Da |
+| Ora | Citită (o factură nu are oră, QD-04) | Nu are (R-07) | Da |
 | Totalul | Citit | Egal cu suma singurei linii | Da, la cel scanat |
 | Plata | Citită | Scrisă de utilizator | Da, la cel scanat |
 | Nota | Opțională | Opțională | Nu |
 | Denumirea liniei | Citită | „Pentru ce a plătit” | Da, la cel scanat |
-| Suma liniei | Citită | Scrisă de utilizator | Da, la cel scanat |
+| Suma liniei | Citită; la factură e cu TVA, iar o reducere e negativă (QD-02, QD-03) | Scrisă de utilizator | Da, la cel scanat |
 | Categoria liniei | Propusă de motorul OCR | Aleasă de utilizator | Da, la cel scanat |
 
 Că un document scanat poate avea o notă e o ipoteză a noastră: CF-08 pomenește nota la corectare,
