@@ -128,7 +128,7 @@ Rămâne deschisă. Partea de export nu a fost lucrată, deci nu avem schema câ
 
 Pe 03–04.12.2026, Cristina Simion a actualizat fișierele din fazele 1–3, cu acordul autorilor, în
 commit-uri separate (de la `4e11079` la `f4eba00`). Pe 06.12.2026 s-a adăugat corectarea pentru
-`CV-01`, pe branch-ul `cristina` (`36115cc`). Tabelele de mai jos spun ce s-a cerut, din cauza
+`CV-01` (`36115cc`). Tabelele de mai jos spun ce s-a cerut, din cauza
 cărei constatări, și ce s-a făcut. `revizuiri/handoff-faza-1.md` și `handoff-faza-2.md` nu se
 modifică: sunt predări făcute la o versiune anume. Exemplele în care „Altele” apare doar ca valoare
 (`EA-01`, `ED-05`, `ED-07` etc.) rămân, pentru că Altele rămâne o categorie de bază.

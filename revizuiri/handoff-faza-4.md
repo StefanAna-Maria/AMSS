@@ -40,8 +40,7 @@ aplicația OCRInvoice a echipei: fișierele din aplicație sunt numite acolo, pe
   `I-10` (în `04-verificare/06-intrebari-deschise.md`).
 - Decise de echipă:
   - `CV-07`, `CV-09`, `CV-10`: acceptate și trecute în fazele 1–3 pe 03–04.12.2026;
-  - `CV-01`: acceptată și trecută în `OP-03` și `TR-08` pe 06.12.2026 (branch-ul `cristina`,
-    `36115cc`);
+  - `CV-01`: acceptată și trecută în `OP-03` și `TR-08` pe 06.12.2026 (`36115cc`);
   - `CV-08`: `DP-02` rămâne în proiectare; închisă, pentru că din 01.12.2026 aplicația verifică
     totalul cu suma liniilor și la corectare (commit-ul `0a48ad9` din aplicație).
 - Deschise, pentru discuția echipei:
