@@ -84,12 +84,16 @@ se tratează eșecurile.
   documentul este în `Confirmat`), cu verificare de acces prin `C-01`.
 - **Cine apelează:** Utilizator autentificat cu acces în contul documentului (`INV-02`).
 - **Date de intrare:** `document_id`, modificările propuse asupra valorilor curente (magazin, dată,
-  oră, total, plată, notă, tip document, linii — modificare, adăugare sau eliminare de linii) și/sau
+  oră, total, plată, notă, tip document, linii — modificare, adăugare sau eliminare de linii; la o
+  cheltuială manuală, doar modificarea singurei linii, odată cu cheltuiala) și/sau
   lista câmpurilor marcate `de verificat` pe care utilizatorul le acceptă fără schimbare (`P-04`).
 - **Precondiții:**
   1. Utilizatorul are acces în contul documentului (`C-01`, `INV-02`).
   2. Documentul se află în starea `De verificat` sau `Confirmat`.
     3. Fiecare sumă scrisă de utilizator respectă `RD-10` (`> 0`, cel mult 2 zecimale), cu excepția unei linii de reducere a unui document scanat, care poate fi negativă (`QD-02`); o `categorie` nou aleasă este una dintre categoriile disponibile ale utilizatorului, nu una ascunsă (`RD-06`, `R-10`); `data documentului <= azi` (`RD-10`, `INV-04`).
+  4. La o cheltuială manuală nu se adaugă și nu se elimină linii. Singura ei linie se schimbă odată
+     cu cheltuiala: denumirea, suma și categoria liniei sunt cele ale cheltuielii, iar totalul rămâne
+     egal cu suma liniei (`D-07`, `REL-05`, `CV-01`).
 - **Postcondiții:**
   1. Pentru fiecare câmp scanat modificat: `valoarea citită` și `siguranta` rămân neschimbate
      (`D-04`), `valoarea curentă` devine noua valoare, iar marcajul devine `corectat` (`CF-04`,
@@ -111,6 +115,8 @@ se tratează eșecurile.
   - Document aflat în `Încărcat`, `În procesare` sau `Eroare`: corectarea este respinsă.
   - Valori invalide (sumă `<= 0`, mai mult de 2 zecimale, dată din viitor, categorie invalidă):
     respinse conform `INV-04`, fără modificarea documentului.
+  - Adăugarea sau eliminarea unei linii la o cheltuială manuală: corectarea este respinsă, fără
+    modificarea documentului (`D-07`).
   - Pentru un document `Confirmat`, modificarea încalcă `INV-03` (ex. lasă o diferență între total și
     suma liniilor): întreaga operație este respinsă atomic (`DP-02`), documentul rămâne `Confirmat`
     cu valorile vechi, iar utilizatorul vede diferența de corectat (`CN-06`).
@@ -247,5 +253,7 @@ se tratează eșecurile.
 > suport pentru `cheie_idempotenta` (`CN-04`) și validare conform `INV-04` (o singură linie cu sumă
 > `> 0`, cel mult 2 zecimale, o categorie disponibilă a utilizatorului, `data documentului <= azi`, fără oră și fără
 > `imagine-sursă`, `ED-07`). Deoarece `totalul documentului` este egal cu suma singurei linii și nu
-> există marcaje OCR, `INV-03` este îndeplinit automat la intrarea în evidență.
+> există marcaje OCR, `INV-03` este îndeplinit automat la intrarea în evidență. La corectare
+> (`OP-03`, precondiția 4), cheltuiala manuală păstrează o singură linie, care se schimbă odată cu
+> ea, deci `INV-03` rămâne îndeplinit și după confirmare (`CV-01`).
 
