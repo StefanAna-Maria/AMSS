@@ -1,0 +1,66 @@
+Rulat cu Node v22.21.1, 2026-11-29T14:29:37.937Z
+
+=== Partea 1. Un document, explorare exhaustivă ===
+Stări atinse: 58590. Pași (muchii) explorați: 4745441.
+Stări atinse, pe starea documentului: {"Inexistent":1,"Încărcat":1,"Confirmat":4275,"În procesare":7,"Șters":33,"Eroare":14,"De verificat":54259}
+
+[PR-01] Nicio tranziție directă Eroare -> Confirmat: ADEVĂRAT
+
+[PR-02] Din Eroare nu se ajunge niciodată în Confirmat (pe niciun drum): FALS
+    Contraexemplu (drum minim găsit, de la început):
+      1. TR-01 OP-01 încărcare  ->  Încărcat
+      2. TR-02 trimitere la OCR (încercarea 1)  ->  În procesare
+      3. TR-04 timeout OCR (I-09)  ->  Eroare
+      4. TR-05 reîncercare (încercarea 2)  ->  În procesare
+      5. TR-03 răspuns OCR din încercarea 1: EA-01 (clar)  ->  De verificat
+      6. TR-07 OP-04 confirmare  ->  Confirmat
+
+[PR-03] Se intră în Confirmat doar prin TR-07 sau TR-09; buclele pe Confirmat sunt doar TR-08: ADEVĂRAT
+    Intrări din altă stare: 84. Bucle pe Confirmat: 31514.
+
+[PR-04] INV-03 și INV-04 (sume > 0) țin în orice stare Confirmat atinsă: ADEVĂRAT
+    Stări Confirmat verificate: 4275
+
+[PR-05] Din Confirmat se pleacă doar spre Confirmat (TR-08) sau Șters (TR-10): ADEVĂRAT
+
+[PR-06] Un răspuns OCR e acceptat doar dacă vine din încercarea curentă: FALS
+    Contraexemplu:
+      1. TR-01 OP-01 încărcare  ->  Încărcat
+      2. TR-02 trimitere la OCR (încercarea 1)  ->  În procesare
+      3. TR-04 timeout OCR (I-09)  ->  Eroare
+      4. TR-05 reîncercare (încercarea 2)  ->  În procesare
+      5. TR-03 răspuns OCR din încercarea 1: EA-01 (clar)  ->  De verificat   <-- răspunsul încercării 1 acceptat în timpul încercării 2
+
+[PR-07] O cheltuială manuală confirmată are exact o linie (REL-05), și după corectare: FALS
+    Contraexemplu:
+      1. TR-09 cheltuială manuală 10,00 lei  ->  Confirmat
+      2. TR-08 corectare după confirmare: adaugă linie 620 și total = noua sumă a liniilor  ->  Confirmat
+      Liniile cheltuielii manuale: [1000,620]
+
+Pași respinși de gărzi (numărați pe toată explorarea):
+    OP-03/DP-02: corectare care ar strica INV-03 sau INV-04 pe un Confirmat: 500326
+    OP-05: ștergere în „În procesare”: 7
+    OP-03: sumă <= 0 (INV-04): 2065056
+    OP-04: confirmare cu marcaje sau cu diferență de total: 54176
+
+=== Partea 2. Un cont, INV-05 pe secvențe aleatoare (sămânță fixă) ===
+
+[PR-08] Proiectarea actuală: INV-05 (totalul lunii == suma pe categorii) după fiecare din 20000 pași: ADEVĂRAT
+    Pași după care INV-05 nu ținea: 0
+
+[PR-09] Cu S-01 (confirmare cu diferență acceptată), fără regulă nouă: INV-05 ține: FALS
+    Pași după care INV-05 nu ținea: 19985 din 20000. La final: 4118 documente în evidență, 612 cu diferență acceptată.
+    Primul contraexemplu, la pasul 16: confirmă document #7: linii 4899 = 4899, total 5149 (diferență acceptată 250, S-01)
+    Luna 2026-11: totalul lunii 66,48 lei, suma pe categorii 63,98 lei
+
+[PR-10] Cu S-01 și regula „diferența acceptată intră la Altele”: INV-05 ține: ADEVĂRAT
+    Pași după care INV-05 nu ținea: 0 din 20000. La final: 4118 documente în evidență, 612 cu diferență acceptată.
+
+=== Partea 3. Categorii proprii și reduceri (S-03, QD-02), sămânță fixă ===
+
+[PR-14] Cu scoaterea blocată pentru categoriile folosite: INV-05 și INV-07 țin după fiecare din 20000 pași: ADEVĂRAT
+    Încălcări INV-05: 0. Încălcări INV-07: 0. Scoateri blocate: 2557. Documente cu reducere: 1033. La final: 2621 categorii proprii, 8 de bază ascunse.
+
+[PR-15] Fără blocare (o categorie folosită se poate șterge): INV-07 ține: FALS
+    Încălcări INV-05: 0. Pași după care INV-07 nu ținea: 19961 din 20000.
+    Primul contraexemplu, la pasul 40: „scoate categoria Proprie-2”; documentul #10 are o linie în categoria ștearsă Proprie-2.

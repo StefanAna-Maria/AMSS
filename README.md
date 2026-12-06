@@ -54,7 +54,19 @@ Detaliile sunt în [01-problema/](01-problema/).
 
 ## Verificările
 
-*De completat.*
+Detaliile sunt în [04-verificare/](04-verificare/). Pe scurt, din Faza 4 (ciornă, înainte de
+revizuire):
+
+- un model executabil mic al stărilor documentului arată că, în model, un document `Confirmat`
+  respectă mereu `INV-03`, nu se întoarce în ciornă, iar `INV-05` ține pe 20 000 de operații aleatoare;
+- același model a găsit două probleme în contracte: un răspuns OCR întârziat poate fi acceptat în
+  timpul unei reîncercări, iar o cheltuială manuală poate primi o a doua linie
+  ([05-constatari.md](04-verificare/05-constatari.md));
+- schimbarea `S-01` strică `INV-05` dacă diferența acceptată nu intră la o categorie
+  ([04-schimbarea-cerintei.md](04-verificare/04-schimbarea-cerintei.md));
+- categoriile nu sunt fixe: aplicația are 9 categorii de bază plus categorii proprii, iar o categorie
+  folosită nu se poate scoate; regula asta păstrează invariantul nou `INV-07`
+  ([06-intrebari-deschise.md](04-verificare/06-intrebari-deschise.md)).
 
 ## Incertitudini rămase
 
@@ -73,3 +85,10 @@ Florențiu Mihai a pornit dosarul (structura de foldere, instrucțiunile cursulu
 Andreea Dima a scris modelul domeniului (glosar, concepte, identitate, relații, reguli, decizii cu alternative și exemple), în [02-domeniu/](02-domeniu/), și rezumatul de predare al Fazei 2, în [revizuiri/handoff-faza-2.md](revizuiri/handoff-faza-2.md).
 
 Luisa Frincu a scris proiectarea sistemului (responsabilități, granițe cu sistemele externe, contracte, invarianți, stări, tranziții și decizii de proiectare), în [03-proiectare/](03-proiectare/), și rezumatul de predare al Fazei 3, în [revizuiri/handoff-faza-3.md](revizuiri/handoff-faza-3.md).
+
+Cristina Simion a scris verificarea proiectării (scenarii normale și excepționale, proprietăți
+verificate cu un model executabil mic, comparația cu o alternativă de proiectare, efectul schimbării
+`S-01` și `S-03`, constatările și răspunsurile la întrebările `QD-01`–`QD-07`, verificate în
+aplicație), în [04-verificare/](04-verificare/), și rezumatul de predare al Fazei 4, în
+[revizuiri/handoff-faza-4.md](revizuiri/handoff-faza-4.md). Tot ea a actualizat fazele 1–3 pentru
+constatările acceptate (categoriile proprii, reducerile, siguranța categoriei), cu acordul autorilor.
