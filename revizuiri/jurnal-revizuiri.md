@@ -4,8 +4,7 @@ Fiecare intrare spune ce a găsit evaluatorul, ce propune el și ce decide echip
 propune, echipa decide. Coloana „Decizia echipei” rămâne goală până la decizie. La o respingere se
 scrie motivul, iar la o constatare rămasă deschisă, pasul următor.
 
-Instrumentul sau modelul AI folosit ca evaluator în cele patru revizuiri: *de completat* (sau
-„neafișat”).
+Modelul AI folosit ca evaluator în cele patru revizuiri: *Claude Sonnet 5.5*.
 
 ## Faza 1. Problema și cerințele
 
