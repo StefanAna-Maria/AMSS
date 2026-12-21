@@ -92,3 +92,5 @@ verificate cu un model executabil mic, comparația cu o alternativă de proiecta
 aplicație), în [04-verificare/](04-verificare/), și rezumatul de predare al Fazei 4, în
 [revizuiri/handoff-faza-4.md](revizuiri/handoff-faza-4.md). Tot ea a actualizat fazele 1–3 pentru
 constatările acceptate (categoriile proprii, reducerile, siguranța categoriei), cu acordul autorilor.
+
+Ana-Maria Ștefan a coordonat revizuirea fazelor 1–4: a făcut revizuirile în conversații AI noi, cu cererile din rezumatele de predare, și a adunat cele 70 de constatări, cu propunerea evaluatorului și decizia echipei, în [revizuiri/jurnal-revizuiri.md](revizuiri/jurnal-revizuiri.md). Le-a grupat în opt întrebări pentru ședința echipei din 17.12.2026, a consemnat rezultatul în jurnal și a scris modificările care rezultă pentru fiecare fază, în [revizuiri/modificari-de-aplicat.md](revizuiri/modificari-de-aplicat.md).
