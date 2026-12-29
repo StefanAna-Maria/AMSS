@@ -1,4 +1,3 @@
-
 # Responsabilități și componente logice
 
 Împărțim sistemul în 6 componente logice, fiecare cu o responsabilitate bine delimitată. O componentă
@@ -13,7 +12,7 @@ derivată din cerințele din [../01-problema/](../01-problema/) și conceptele d
 | `C-01` | Acces și Conturi | Autentificare, confirmare email (`RD-13`), resetare parolă (`CN-05`), verificare acces pe cont personal sau de firmă (`RD-02`), ștergere definitivă cont (`CF-16`). | `Stabilit`: `CF-11`, `CF-12`, `CN-01` (`Ipoteză` pentru contul de firmă: `I-04`) | Serviciul de email (extern) |
 | `C-02` | Preluare și Flux Document | Primește poză sau PDF (`CF-01`), păstrează `imaginea-sursă` imuabilă (`D-03`), creează documentul cu identificator propriu (`D-02`, `REL-03`, `REL-08`), coordonează trimiterea la OCR și progresul în 4 etape (`CF-03`), gestionează tranzițiile și corecțiile ciornei până la confirmare. | `Propunere AI`: `DP-01` (bazat pe `CF-01`, `CF-03`, `D-03`, `D-10`) | `C-01`, `C-03`, `C-04` |
 | `C-03` | Adaptor OCR | Apelează motorul OCR extern, aplică limita de timp (`I-09`), normalizează valorile întoarse, aplică marcajul `de verificat` pentru siguranță `< 0,8` (`RD-03`) și categoria implicită `Altele` dacă lipsește (`RD-06`). | `Propunere AI` (bazat pe `CF-02`, `CF-03`, `I-09`, `RD-03`, `RD-06`) | Motorul OCR (extern) |
-| `C-04` | Validare și Evidență | Păstrează documentele confirmate (evidența, `RD-07`) și cheltuielile manuale (`D-07`, `CF-13`), impune regulile de validare (`RD-04`, `RD-05`, `RD-10`, `RD-11`), validează atomic corecțiile după confirmare (`DP-02`) și semnalează posibile duplicate la confirmare (`P-02`, `DP-05`). Păstrează categoriile fiecărui utilizator (cele 9 de bază, ascunse sau nu, și cele proprii, REL-09) și impune OP-07, OP-08 și INV-07 (DP-06).| `Stabilit`: `CF-06`, `CF-08`, `CF-09`, `CF-17`, `R-10`, `RD-14`  (cu `DP-02`, `DP-05`, `DP-06` ca `Propunere AI`) | `C-01` |
+| `C-04` | Validare și Evidență | Păstrează documentele confirmate (evidența, `RD-07`) și cheltuielile manuale (`D-07`, `CF-13`), impune regulile de validare (`RD-04`, `RD-05`, `RD-10`, `RD-11`), validează atomic corecțiile după confirmare (`DP-02`) și semnalează posibile duplicate la confirmare (`P-02`, `DP-05`). Păstrează categoriile fiecărui utilizator (cele 9 de bază, ascunse sau nu, și cele proprii, `REL-09`) și impune `OP-07`, `OP-08` și `INV-07` (`DP-06`). | `Stabilit`: `CF-06`, `CF-08`, `CF-09`, `CF-17`, `R-10`, `RD-14` (cu `DP-02`, `DP-05`, `DP-06` ca `Propunere AI`) | `C-01` |
 | `C-05` | Raportare și Categorii | Calculează lista lunii pe zile, detaliul unui document, filtrarea după tip (bon, factură, chitanță, cheltuială adăugată manual), totalul lunii față de luna trecută (`RD-08`, `CN-02`) și sumele/procentele pe categoriile utilizatorului (`RD-09`). | `Stabilit`: `CF-14`, `CF-15` | `C-01`, `C-04` |
 | `C-06` | Export Contabil (B2B) | Selectează documentele confirmate ale firmei dintr-o lună calendaristică (`RD-12`), generează fișierul static pentru SAGA cu momentul generării (`D-09`), marchează documentele incluse cu `exportat în {lună}` (`P-01`, `DP-03`). | `Ipoteză`: `CF-10`, `I-01`–`I-03` (cu `DP-03`, `DP-04` ca `Propunere AI`) | `C-01`, `C-04` |
 
@@ -50,7 +49,9 @@ derivată din cerințele din [../01-problema/](../01-problema/) și conceptele d
 - Aplică limita de timp (`I-09`) și traduce eșecurile externe (indisponibilitate, timeout, document
   ilizibil) într-un rezultat uniform de eșec pentru `C-02`.
 - Normalizează valorile citite, aplică regula pragului de `0,8` (`RD-03`, `I-08`) pentru marcajul
-  `de verificat`. Trimite motorului OCR lista categoriilor primită de la C-02; dacă motorul nu propune o categorie sau propune una care nu e în listă, atribuie Altele, cu siguranța sub prag, deci cu marcajul de verificat (RD-06, QD-07).
+  `de verificat`. Trimite motorului OCR lista categoriilor primită de la `C-02`; dacă motorul nu
+  propune o categorie sau propune una care nu e în listă, atribuie `Altele`, cu siguranța sub prag,
+  deci cu marcajul `de verificat` (`RD-06`, `QD-07`).
 - Nu păstrează documente și nu decide dacă un document poate fi confirmat.
 
 ### `C-04: Validare și Evidență`
@@ -65,7 +66,11 @@ derivată din cerințele din [../01-problema/](../01-problema/) și conceptele d
   ștergerea definitivă cu confirmare explicită (`CF-09`, `RD-11`, `OP-05`).
 - Semnalează posibilele duplicate (același magazin, dată și total în același cont) la confirmare,
   fără a bloca salvarea în evidență (`P-02`, `DP-05`).
-- Păstrează categoriile utilizatorului: cele 9 de bază, cu mențiunea dacă sunt ascunse, și cele proprii (`REL-09`), aceleași în contul personal și în cel de firmă. Adaugă o categorie (`OP-07`) și o scoate doar dacă nu e Altele și nicio linie a utilizatorului nu o folosește (`OP-08`, `RD-14`, `INV-07`). Dă lista categoriilor lui `C-02` (pentru motorul OCR) și lui `C-05` (pentru nume).
+- Păstrează categoriile utilizatorului: cele 9 de bază, cu mențiunea dacă sunt ascunse, și cele
+  proprii (`REL-09`), aceleași în contul personal și în cel de firmă. Adaugă o categorie (`OP-07`)
+  și o scoate doar dacă nu e `Altele` și nicio linie a utilizatorului nu o folosește (`OP-08`,
+  `RD-14`, `INV-07`). Dă lista categoriilor lui `C-02` (pentru motorul OCR) și lui `C-05` (pentru
+  nume).
 
 ### `C-05: Raportare și Categorii`
 

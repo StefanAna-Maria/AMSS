@@ -61,11 +61,13 @@ se tratează eșecurile.
   2. Documentul are `imaginea-sursă` atașată (`REL-04`).
 - **Postcondiții:**
   - **La succes:**
-    1. Pentru fiecare valoare citită (antet și linii) se păstrează `valoarea citită` și `siguranta`,
+    1. Pentru fiecare valoare citită (antet și linii) se păstrează `valoarea citită` și `siguranța`,
        iar `valoarea curentă` este inițializată cu `valoarea citită` (`D-04`).
-    2. Valorile cu `siguranta < 0,8` primesc marcajul `de verificat`; valorile cu `siguranta >= 0,8`
+    2. Valorile cu `siguranța < 0,8` primesc marcajul `de verificat`; valorile cu `siguranța >= 0,8`
        nu primesc marcaj (`RD-03`, `I-08`, `ED-04`).
-    3. Orice linie fără categorie validă (lipsă sau care nu e a utilizatorului) primește categoria implicită `Altele`, cu marcajul `de verificat` (`RD-06`, `QD-07`).    4. Se calculează `suma liniilor` și `diferența = totalul documentului - suma liniilor` (`CF-05`).
+    3. Orice linie fără categorie validă (lipsă sau care nu e a utilizatorului) primește categoria
+       implicită `Altele`, cu marcajul `de verificat` (`RD-06`, `QD-07`).
+    4. Se calculează `suma liniilor` și `diferența = totalul documentului - suma liniilor` (`CF-05`).
     5. Documentul trece în starea `De verificat` (`TR-03`) și rămâne în afara evidenței (`INV-05`).
   - **La eșec (timeout `I-09`, serviciu indisponibil sau document ilizibil):**
     1. Documentul trece în starea `Eroare` (`TR-04`).
@@ -90,12 +92,15 @@ se tratează eșecurile.
 - **Precondiții:**
   1. Utilizatorul are acces în contul documentului (`C-01`, `INV-02`).
   2. Documentul se află în starea `De verificat` sau `Confirmat`.
-    3. Fiecare sumă scrisă de utilizator respectă `RD-10` (`> 0`, cel mult 2 zecimale), cu excepția unei linii de reducere a unui document scanat, care poate fi negativă (`QD-02`); o `categorie` nou aleasă este una dintre categoriile disponibile ale utilizatorului, nu una ascunsă (`RD-06`, `R-10`); `data documentului <= azi` (`RD-10`, `INV-04`).
+  3. Fiecare sumă scrisă de utilizator respectă `RD-10` (`> 0`, cel mult 2 zecimale), cu excepția
+     unei linii de reducere a unui document scanat, care poate fi negativă (`QD-02`); o `categorie`
+     nou aleasă este una dintre categoriile disponibile ale utilizatorului, nu una ascunsă (`RD-06`,
+     `R-10`); `data documentului <= azi` (`RD-10`, `INV-04`).
   4. La o cheltuială manuală nu se adaugă și nu se elimină linii. Singura ei linie se schimbă odată
      cu cheltuiala: denumirea, suma și categoria liniei sunt cele ale cheltuielii, iar totalul rămâne
      egal cu suma liniei (`D-07`, `REL-05`, `CV-01`).
 - **Postcondiții:**
-  1. Pentru fiecare câmp scanat modificat: `valoarea citită` și `siguranta` rămân neschimbate
+  1. Pentru fiecare câmp scanat modificat: `valoarea citită` și `siguranța` rămân neschimbate
      (`D-04`), `valoarea curentă` devine noua valoare, iar marcajul devine `corectat` (`CF-04`,
      `ED-03`).
   2. Pentru fiecare câmp `de verificat` acceptat fără modificare: `valoarea curentă` rămâne egală cu
@@ -200,7 +205,7 @@ se tratează eșecurile.
   - Cont personal (B2C): operația este respinsă (`I-03`).
   - Zero documente `Confirmat` ale firmei în luna cerută: nu se generează un fișier gol; utilizatorul
     primește un mesaj clar (`CN-06`).
-    
+
 ### `OP-07`: Adăugarea unei categorii
 
 - **Componentă responsabilă:** `C-04: Validare și Evidență` (cu verificare de acces prin `C-01`).
@@ -246,7 +251,6 @@ se tratează eșecurile.
 > **Reordonarea categoriilor** nu schimbă nicio sumă și nu are invarianți, așa că nu îi scriem
 > contract. Lista primită trebuie să conțină exact categoriile disponibile ale utilizatorului, o
 > singură dată fiecare.
-    
 
 > **Notă privind cheltuiala manuală (`CF-13`, `D-07`, `TR-09`):** Adăugarea unei cheltuieli manuale
 > intră direct în `C-04` (fără a trece prin `C-02` sau `C-03`), cu verificare de acces prin `C-01`,
